@@ -1,0 +1,75 @@
+{
+    "records": [
+        {
+            "attributes": {
+                "type": "Case",
+                "referenceId": "VentilatorAlarm"
+            },
+            "AccountId": "@CityGeneral",
+            "Subject": "Ventilator alarm during a procedure",
+            "Description": "Alarm code A-17 mid case. Biomed wants engineering on the line. Patient was moved to a backup unit.",
+            "Origin": "Phone",
+            "Status": "New",
+            "Priority": "High",
+            "Customer_Impact__c": "Critical"
+        },
+        {
+            "attributes": {
+                "type": "Case",
+                "referenceId": "InfusionOverdue"
+            },
+            "AccountId": "@Northside",
+            "Subject": "Infusion pump stops after an hour",
+            "Description": "Two pumps in the day unit. Nurses restart them. We already missed the time we promised.",
+            "Origin": "Phone",
+            "Status": "Working",
+            "Priority": "Medium",
+            "Customer_Impact__c": "Medium",
+            "SLA_Status__c": "On Track",
+            "SLA_Due__c": "2024-11-01T15:00:00.000Z",
+            "Escalation_Level__c": 0
+        },
+        {
+            "attributes": {
+                "type": "Case",
+                "referenceId": "WorkstationQuestion"
+            },
+            "AccountId": "@RegionalHeart",
+            "Subject": "How do I export a study from the workstation",
+            "Description": "Training question from a new tech. Not down, not a patient event.",
+            "Origin": "Email",
+            "Status": "New",
+            "Priority": "Low",
+            "Customer_Impact__c": "Low"
+        },
+        {
+            "attributes": {
+                "type": "Case",
+                "referenceId": "MonitorLeads"
+            },
+            "AccountId": "@CityGeneral",
+            "Subject": "Monitor drops leads when the bed is raised",
+            "Description": "Intermittent. They have a spare on the floor. High priority, not a critical patient event.",
+            "Origin": "Web",
+            "Status": "Working",
+            "Priority": "High",
+            "Customer_Impact__c": "High"
+        },
+        {
+            "attributes": {
+                "type": "Case",
+                "referenceId": "ClosedInstall"
+            },
+            "AccountId": "@Northside",
+            "Subject": "Install follow-up from last quarter",
+            "Description": "Already closed. Kept here so the breach job has a closed overdue row to ignore.",
+            "Origin": "Email",
+            "Status": "Closed",
+            "Priority": "Low",
+            "Customer_Impact__c": "Low",
+            "SLA_Status__c": "Met",
+            "SLA_Due__c": "2024-06-01T15:00:00.000Z",
+            "SLA_Breached__c": false
+        }
+    ]
+}

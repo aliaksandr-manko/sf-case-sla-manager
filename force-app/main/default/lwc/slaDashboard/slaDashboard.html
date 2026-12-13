@@ -1,0 +1,88 @@
+<template>
+    <template lwc:if={isRecordView}>
+        <lightning-card title="SLA" icon-name="standard:case">
+            <div class="slds-p-horizontal_medium slds-p-bottom_medium">
+                <template lwc:if={loadError}>
+                    <p class="slds-text-color_error" data-id="error">{loadError}</p>
+                </template>
+                <template lwc:else>
+                    <p class="slds-text-title_caps" data-id="case-label">{caseLabel}</p>
+                    <p class={countdownClass} data-id="countdown">{countdownText}</p>
+                    <p data-id="caption">{countdownCaption}</p>
+                    <dl class="slds-m-top_small">
+                        <div class="fact">
+                            <dt>Priority</dt>
+                            <dd data-id="priority">{priorityLabel}</dd>
+                        </div>
+                        <div class="fact">
+                            <dt>SLA status</dt>
+                            <dd data-id="status">{statusLabel}</dd>
+                        </div>
+                        <div class="fact">
+                            <dt>Impact</dt>
+                            <dd data-id="impact">{impactLabel}</dd>
+                        </div>
+                        <div class="fact">
+                            <dt>Escalation</dt>
+                            <dd data-id="escalation">{escalationLabel}</dd>
+                        </div>
+                        <div class="fact">
+                            <dt>Due</dt>
+                            <dd data-id="due">{dueLabel}</dd>
+                        </div>
+                        <div class="fact">
+                            <dt>First response</dt>
+                            <dd data-id="first-response">{firstResponseLabel}</dd>
+                        </div>
+                    </dl>
+                </template>
+            </div>
+        </lightning-card>
+    </template>
+    <template lwc:else>
+        <lightning-card title="Team SLA" icon-name="standard:dashboard">
+            <div class="slds-p-horizontal_medium slds-p-bottom_medium">
+                <template lwc:if={statsLoading}>
+                    <p data-id="stats-loading">Loading team numbers…</p>
+                </template>
+                <template lwc:if={statsError}>
+                    <p class="slds-text-color_error" data-id="stats-error">{statsError}</p>
+                </template>
+                <template lwc:if={stats}>
+                    <div class="slds-grid slds-wrap slds-gutters_small">
+                        <div
+                            class="slds-col slds-size_1-of-2 slds-large-size_1-of-4 slds-m-bottom_small"
+                        >
+                            <p class="slds-text-title_caps">Open</p>
+                            <p class="stat" data-id="open">{stats.openCases}</p>
+                        </div>
+                        <div
+                            class="slds-col slds-size_1-of-2 slds-large-size_1-of-4 slds-m-bottom_small"
+                        >
+                            <p class="slds-text-title_caps">Breached</p>
+                            <p class="stat slds-text-color_error" data-id="breached">
+                                {stats.breached}
+                            </p>
+                        </div>
+                        <div
+                            class="slds-col slds-size_1-of-2 slds-large-size_1-of-4 slds-m-bottom_small"
+                        >
+                            <p class="slds-text-title_caps">At risk</p>
+                            <p class="stat" data-id="at-risk">{stats.atRisk}</p>
+                        </div>
+                        <div
+                            class="slds-col slds-size_1-of-2 slds-large-size_1-of-4 slds-m-bottom_small"
+                        >
+                            <p class="slds-text-title_caps">Escalated</p>
+                            <p class="stat" data-id="escalated">{stats.escalated}</p>
+                        </div>
+                    </div>
+                    <p class="slds-text-body_small slds-m-top_small" data-id="at-risk-note">
+                        At risk means the due time is inside the next {stats.atRiskHours} hours and
+                        the case is not breached yet.
+                    </p>
+                </template>
+            </div>
+        </lightning-card>
+    </template>
+</template>

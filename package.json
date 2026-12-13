@@ -1,0 +1,30 @@
+{
+    "name": "sf-case-sla-manager",
+    "version": "1.0.0",
+    "private": true,
+    "description": "Service Cloud case SLA tracking, escalation, and a Lightning dashboard.",
+    "author": "Aliaksandr Manko",
+    "license": "MIT",
+    "scripts": {
+        "lint": "eslint force-app/main/default/lwc",
+        "test": "sfdx-lwc-jest",
+        "test:coverage": "sfdx-lwc-jest --coverage",
+        "format": "prettier --write .",
+        "format:check": "prettier --check ."
+    },
+    "engines": {
+        "node": ">=18"
+    },
+    "devDependencies": {
+        "@lwc/eslint-plugin-lwc": "^3.5.0",
+        "@prettier/plugin-xml": "^3.4.1",
+        "@salesforce/eslint-config-lwc": "^4.1.2",
+        "@salesforce/eslint-plugin-lightning": "^2.0.0",
+        "@salesforce/sfdx-lwc-jest": "^8.0.2",
+        "eslint": "^9.16.0",
+        "eslint-plugin-import": "^2.32.0",
+        "eslint-plugin-jest": "^28.11.0",
+        "prettier": "^3.4.2",
+        "prettier-plugin-apex": "^2.2.2"
+    }
+}

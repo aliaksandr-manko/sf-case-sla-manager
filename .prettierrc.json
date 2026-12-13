@@ -1,0 +1,28 @@
+{
+    "printWidth": 100,
+    "singleQuote": true,
+    "trailingComma": "none",
+    "tabWidth": 4,
+    "plugins": ["prettier-plugin-apex", "@prettier/plugin-xml"],
+    "overrides": [
+        {
+            "files": "**/lwc/**/*.html",
+            "options": {
+                "parser": "lwc"
+            }
+        },
+        {
+            "files": "**/*.{cls,trigger}",
+            "options": {
+                "parser": "apex",
+                "tabWidth": 4
+            }
+        },
+        {
+            "files": "**/*.{xml,xml-meta.xml}",
+            "options": {
+                "parser": "xml"
+            }
+        }
+    ]
+}

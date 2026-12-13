@@ -1,0 +1,10 @@
+node_modules/
+coverage/
+.sfdx/
+.sf/
+.localdevserver/
+.env
+*.log
+.idea/
+.vscode/
+.DS_Store

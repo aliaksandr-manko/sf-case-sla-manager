@@ -1,0 +1,9 @@
+node_modules
+coverage
+.sfdx
+.sf
+.git
+package-lock.json
+.env
+.env.example
+scripts
